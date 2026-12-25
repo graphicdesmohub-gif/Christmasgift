@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#e9c477;
+  --cream:#fff5e7;
+  --red:#a92339;
+  --green:#18553d;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:radial-gradient(ellipse at top,#244c39,#0a2019 75%);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  text-align:center;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+
+.screen {
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:30px 18px;
+}
+
+.screen.active {display:flex}
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+h1 {font-size:clamp(40px,8vw,75px);margin:10px}
+h2 {font-size:clamp(30px,6vw,48px);margin:12px}
+
+p {line-height:1.8;color:#e0e6dd}
+
+.gold {color:var(--gold)}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:10px;
+  text-transform:uppercase;
+}
+
+.primary {
+  border:0;
+  padding:14px 25px;
+  border-radius:30px;
+  background:var(--gold);
+  color:#17271e;
+  font-weight:700;
+  transition:.25s;
+}
+
+.primary:hover {transform:translateY(-3px)}
+
+input {
+  border:1px solid #d5b778;
+  background:#ffffff12;
+  padding:15px 18px;
+  border-radius:30px;
+  color:white;
+  outline:none;
+  width:250px;
+}
+
+input::placeholder {color:#c7c9bd}
+
+.input-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:20px;
+}
+
+/* SNOW */
+
+#snow,#fireworks,#confetti {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+#snow {z-index:1}
+#fireworks {z-index:20}
+#confetti {z-index:21}
+
+/* DELIVERY SCENE */
+
+.delivery-heading {position:relative;z-index:2}
+
+.delivery-heading span {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+}
+
+.christmas-room {
+  position:relative;
+  width:min(900px,96vw);
+  height:490px;
+  margin:20px auto;
+  overflow:hidden;
+  border:1px solid #c69c5b55;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 75% 40%,#365c48,transparent 40%),
+    linear-gradient(160deg,#30483d,#172d26 65%,#10231e);
+  box-shadow:0 25px 70px #0008;
+}
+
+.christmas-room:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    90deg,transparent 0 95px,#ffffff05 96px 97px
+  );
+}
+
+/* WINDOW */
+
+.room-window {
+  position:absolute;
+  top:40px;
+  left:8%;
+  width:145px;
+  height:190px;
+  border:10px solid #72513d;
+  background:linear-gradient(#142f47,#47717b);
+}
+
+.window-moon {
+  position:absolute;
+  width:35px;
+  height:35px;
+  right:20px;
+  top:20px;
+  border-radius:50%;
+  background:#fff0c2;
+  box-shadow:0 0 20px #ffe9ae;
+}
+
+.window-cross {
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,transparent 48%,#72513d 49% 52%,transparent 53%),
+    linear-gradient(0deg,transparent 48%,#72513d 49% 52%,transparent 53%);
+}
+
+/* FIREPLACE */
+
+.fireplace {
+  position:absolute;
+  bottom:30px;
+  left:5%;
+  width:170px;
+  height:175px;
+  border:12px solid #69442f;
+  border-bottom:0;
+  background:#251b18;
+  border-radius:10px 10px 0 0;
+}
+
+.mantel {
+  position:absolute;
+  top:-18px;
+  left:-20px;
+  width:190px;
+  height:17px;
+  background:#9b6b48;
+}
+
+.fire {
+  position:absolute;
+  bottom:10px;
+  left:45px;
+  font-size:65px;
+  animation:fireGlow 1s infinite alternate;
+}
+
+@keyframes fireGlow {
+  to {transform:scale(1.12);filter:brightness(1.3)}
+}
+
+.stocking {
+  position:absolute;
+  top:-60px;
+  right:15px;
+  font-size:34px;
+}
+
+/* TREE */
+
+.room-tree {
+  position:absolute;
+  right:5%;
+  bottom:30px;
+  width:245px;
+  height:390px;
+}
+
+.tree-shape {
+  position:absolute;
+  bottom:45px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:115px solid transparent;
+  border-right:115px solid transparent;
+  border-bottom:335px solid #17623e;
+  filter:drop-shadow(0 0 15px #1b8d5744);
+}
+
+.tree-star {
+  position:absolute;
+  z-index:3;
+  top:5px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#756c4b;
+  font-size:42px;
+}
+
+.tree-star.lit {
+  color:#ffdf83;
+  text-shadow:0 0 15px #ffdf83,0 0 40px #ffdf83;
+  animation:treeTwinkle .7s infinite alternate;
+}
+
+@keyframes treeTwinkle {
+  to {transform:translateX(-50%) scale(1.2)}
+}
+
+.tree-decor {
+  position:absolute;
+  z-index:4;
+  top:95px;
+  left:50%;
+  width:200px;
+  transform:translateX(-50%);
+  line-height:2.3;
+  font-size:22px;
+  pointer-events:none;
+}
+
+.tree-trunk {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:42px;
+  height:65px;
+  background:#754b30;
+}
+
+.rug {
+  position:absolute;
+  bottom:12px;
+  left:22%;
+  width:55%;
+  height:35px;
+  border-radius:50%;
+  background:#8f2431;
+  box-shadow:0 0 0 4px #d2ac6c;
+}
+
+/* MOTHER CHRISTMAS */
+
+.mother-stage {
+  position:absolute;
+  bottom:18px;
+  left:-250px;
+  width:220px;
+  height:390px;
+  z-index:5;
+  transform-origin:bottom center;
+}
+
+.mother-svg {
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 12px 8px #0005);
+}
+
+.mother-stage.entering {
+  animation:motherEnter 3s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+@keyframes motherEnter {
+  0% {left:-250px}
+  75% {left:23%}
+  88% {left:21%}
+  100% {left:22%}
+}
+
+.head-group {
+  transform-box:fill-box;
+  transform-origin:50% 90%;
+}
+
+.look-left .head-group {animation:headLeft .8s ease-in-out}
+.look-right .head-group {animation:headRight .8s ease-in-out}
+.look-back .head-group {animation:headBack .9s ease-in-out}
+
+@keyframes headLeft {
+  50% {transform:rotate(-24deg) translateX(-5px)}
+}
+
+@keyframes headRight {
+  50% {transform:rotate(24deg) translateX(5px)}
+}
+
+@keyframes headBack {
+  50% {transform:rotate(-35deg) translateY(-5px)}
+}
+
+.mother-stage.sneaking {
+  animation:motherSneak 3s ease-in-out forwards;
+}
+
+@keyframes motherSneak {
+  0% {left:22%}
+  40% {left:30%}
+  75% {left:38%}
+  100% {left:40%}
+}
+
+.sneaking .legs-group {
+  animation:legWalk .35s infinite alternate;
+}
+
+@keyframes legWalk {
+  from {transform:translateX(-8px) rotate(-5deg)}
+  to {transform:translateX(8px) rotate(5deg)}
+}
+
+.sneaking .body-group {
+  animation:bodyWalk .35s infinite alternate;
+}
+
+@keyframes bodyWalk {
+  to {transform:translateY(-5px)}
+}
+
+.sneaking .arm-left {
+  animation:armWalk .4s infinite alternate;
+}
+
+.sneaking .arm-right {
+  animation:armWalkReverse .4s infinite alternate;
+}
+
+@keyframes armWalk {
+  to {transform:rotate(-15deg)}
+}
+
+@keyframes armWalkReverse {
+  to {transform:rotate(15deg)}
+}
+
+.mother-stage.tiptoeing {
+  animation:tiptoeMove 2.5s ease-in-out forwards;
+}
+
+@keyframes tiptoeMove {
+  0% {left:40%}
+  40% {left:46%}
+  100% {left:49%}
+}
+
+.tiptoeing .legs-group {
+  animation:tiptoeLegs .45s infinite alternate;
+}
+
+@keyframes tiptoeLegs {
+  to {transform:translateY(-8px) rotate(4deg)}
+}
+
+.mother-stage.bending .body-group {
+  animation:bendBody 1.4s ease-in-out forwards;
+  transform-box:fill-box;
+  transform-origin:50% 15%;
+}
+
+.mother-stage.bending .head-group {
+  animation:bendHead 1.4s ease-in-out forwards;
+}
+
+.mother-stage.bending .arm-left {
+  animation:reachDown 1.4s ease-in-out forwards;
+}
+
+@keyframes bendBody {
+  45% {transform:rotate(25deg) translate(12px,10px)}
+  100% {transform:rotate(18deg) translate(10px,8px)}
+}
+
+@keyframes bendHead {
+  50% {transform:rotate(15deg) translate(10px,8px)}
+}
+
+@keyframes reachDown {
+  50% {transform:rotate(45deg) translate(12px,25px)}
+}
+
+.mother-stage.leaving {
+  animation:motherLeave 3s ease-in forwards;
+}
+
+@keyframes motherLeave {
+  to {left:110%;transform:scale(.9)}
+}
+
+.carried-gift {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:giftBounce .6s infinite alternate;
+}
+
+@keyframes giftBounce {
+  to {transform:translateY(-3px) rotate(-3deg)}
+}
+
+/* GIFT UNDER TREE */
+
+.placed-gift {
+  position:absolute;
+  display:none;
+  z-index:7;
+  right:12%;
+  bottom:35px;
+  width:75px;
+  height:65px;
+  background:#a52232;
+  border:3px solid #e8bd68;
+  border-radius:5px;
+  box-shadow:0 8px 15px #0005;
+}
+
+.placed-gift span {
+  position:absolute;
+  top:-27px;
+  left:20px;
+  font-size:28px;
+}
+
+.placed-gift.visible {
+  display:block;
+  animation:giftAppear .7s ease-out;
+}
+
+@keyframes giftAppear {
+  from {opacity:0;transform:translateY(-60px) scale(.6)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* TREE SCREEN */
+
+.tree-area {
+  position:relative;
+  width:280px;
+  height:410px;
+  margin:15px auto;
+}
+
+.tree-area .tree-shape {
+  bottom:50px;
+  border-left-width:125px;
+  border-right-width:125px;
+  border-bottom-width:330px;
+}
+
+.tree-gift {
+  position:absolute;
+  z-index:5;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  width:85px;
+  height:70px;
+  background:#a52232;
+  border:3px solid #e8bd68;
+  border-radius:5px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.tree-gift:before {
+  content:"";
+  position:absolute;
+  left:34px;
+  height:100%;
+  width:12px;
+  background:#e8bd68;
+}
+
+.tree-gift:after {
+  content:"🎀";
+  position:absolute;
+  top:-30px;
+  left:22px;
+  font-size:32px;
+}
+
+.tree-gift:hover {scale:1.1}
+
+/* BLESSING */
+
+.blessing {
+  max-width:650px;
+  padding:30px;
+  margin:20px;
+  border:1px solid #d4b46b66;
+  border-radius:20px;
+  background:#ffffff0b;
+}
+
+.blessing p {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,4vw,28px);
+  line-height:1.7;
+}
+
+.final-sign {
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin-top:25px;
+}
+
+@media(max-width:600px) {
+  .christmas-room {height:420px}
+  .mother-stage {width:165px;height:300px}
+  .room-tree {transform:scale(.75);transform-origin:bottom right}
+  .fireplace {transform:scale(.75);transform-origin:bottom left}
+  .room-window {transform:scale(.75);transform-origin:top left}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+<canvas id="confetti"></canvas>
+
+<!-- WELCOME -->
+
+<section class="screen active" id="welcome">
+  <div class="eyebrow">A little Christmas magic</div>
+  <h1>Merry Christmas<span class="gold">.</span></h1>
+  <p>Someone has prepared a little surprise for you.<br>
+  But first, may we know your name?</p>
+
+  <div class="input-row">
+    <input id="visitorName" placeholder="Enter your name..." maxlength="35">
+    <button class="primary" onclick="startSurprise()">Continue →</button>
+  </div>
+
+  <p class="eyebrow">A special delivery is on its way 🎁</p>
+</section>
+
+<!-- MOTHER CHRISTMAS DELIVERY -->
+
+<section class="screen" id="delivery">
+
+  <div class="delivery-heading">
+    <span>CHRISTMAS EVE · 11:58 PM</span>
+    <h2>A little secret delivery...</h2>
+    <p id="sceneCaption">Someone is approaching the house.</p>
+  </div>
+
+  <div class="christmas-room">
+
+    <div class="room-window">
+      <div class="window-moon"></div>
+      <div class="window-cross"></div>
+    </div>
+
+    <div class="fireplace">
+      <div class="mantel"></div>
+      <div class="fire">🔥</div>
+      <div class="stocking">🧦</div>
+    </div>
+
+    <div class="room-tree">
+      <div class="tree-star">★</div>
+      <div class="tree-shape"></div>
+      <div class="tree-decor">🔴　✨<br>✨　🔴　✨<br>🔴　✨　🔴</div>
+      <div class="tree-trunk"></div>
+    </div>
+
+    <div class="rug"></div>
+
+    <!-- MOTHER CHRISTMAS SVG CHARACTER -->
+
+    <div class="mother-stage" id="mother">
+
+      <svg class="mother-svg" viewBox="0 0 260 390"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <linearGradient id="redDress" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e94a54"/>
+            <stop offset="55%" stop-color="#b51d32"/>
+            <stop offset="100%" stop-color="#731526"/>
+          </linearGradient>
+
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffdab8"/>
+            <stop offset="100%" stop-color="#d99576"/>
+          </linearGradient>
+
+          <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="100%" stop-color="#d9d8d1"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="130" cy="376" rx="75" ry="10" fill="#000" opacity=".25"/>
+
+        <!-- LEGS -->
+        <g class="legs-group">
+          <g class="leg-left">
+            <path d="M91 305 L89 348 Q88 357 96 358 L115 358 Q123 356 118 348 L116 307Z" fill="#e8d5c3"/>
+            <path d="M82 351 Q100 342 121 352 L126 365 Q125 374 108 375 L77 375 Q70 370 82 351Z" fill="#302b2b"/>
+            <path d="M82 357 Q100 350 119 359" fill="none" stroke="#f3e4d2" stroke-width="4"/>
+          </g>
+          <g class="leg-right">
+            <path d="M142 305 L140 348 Q138 357 146 358 L165 358 Q173 356 168 348 L166 307Z" fill="#e8d5c3"/>
+            <path d="M136 351 Q155 342 176 352 L181 365 Q180 374 163 375 L132 375 Q124 370 136 351Z" fill="#302b2b"/>
+            <path d="M136 357 Q155 350 174 359" fill="none" stroke="#f3e4d2" stroke-width="4"/>
+          </g>
+        </g>
+
+        <!-- DRESS -->
+        <g class="body-group">
+          <path d="M91 158 Q65 180 62 237 L35 321 Q130 350 225 321 L198 237 Q195 180 169 158Z" fill="url(#redDress)" stroke="#8d192b" stroke-width="3"/>
+          <path d="M66 295 Q130 312 194 295 L225 321 Q130 350 35 321Z" fill="url(#fur)"/>
+          <path d="M105 166 Q130 190 155 166" fill="none" stroke="#f3e3d3" stroke-width="17" stroke-linecap="round"/>
+          <path d="M130 185 L130 302" stroke="#f0c76d" stroke-width="3" stroke-dasharray="5 8"/>
+          <circle cx="130" cy="218" r="5" fill="#e8bd68"/>
+          <circle cx="130" cy="245" r="5" fill="#e8bd68"/>
+          <circle cx="130" cy="272" r="5" fill="#e8bd68"/>
+        </g>
+
+        <!-- LEFT ARM -->
+        <g class="arm-left">
+          <path d="M89 177 Q58 187 50 220 L40 255 Q37 268 49 271 Q61 273 65 259 L85 220 Q102 197 108 191Z" fill="url(#redDress)" stroke="#8d192b" stroke-width="3"/>
+          <path d="M40 247 Q52 241 64 253 L59 270 Q47 277 36 265Z" fill="url(#fur)"/>
+          <ellipse cx="47" cy="276" rx="14" ry="12" fill="url(#skin)"/>
+
+          <!-- PRESENT SHE CARRIES -->
+          <g class="carried-gift">
+            <rect x="9" y="268" width="55" height="48" rx="4" fill="#24744f" stroke="#e8bd68" stroke-width="3"/>
+            <rect x="31" y="268" width="11" height="48" fill="#e8bd68"/>
+            <rect x="9" y="285" width="55" height="9" fill="#e8bd68"/>
+            <path d="M36 268 Q12 246 23 247 Q37 246 36 268 Q47 245 57 250 Q65 258 36 268Z" fill="#d9a73f"/>
+          </g>
+        </g>
+
+        <!-- RIGHT ARM -->
+        <g class="arm-right">
+          <path d="M170 177 Q199 187 209 220 L220 255 Q224 269 212 272 Q200 274 195 259 L175 220 Q157 197 152 191Z" fill="url(#redDress)" stroke="#8d192b" stroke-width="3"/>
+          <path d="M197 247 Q209 241 221 253 L226 265 Q214 278 202 270Z" fill="url(#fur)"/>
+          <ellipse cx="216" cy="277" rx="14" ry="12" fill="url(#skin)"/>
+        </g>
+
+        <!-- NECK -->
+        <path d="M108 139 L108 175 Q130 193 152 175 L152 139Z" fill="url(#skin)"/>
+
+        <!-- HEAD -->
+        <g class="head-group">
+
+          <!-- HAIR -->
+          <path d="M74 86 Q60 40 104 26 Q150 4 185 48 Q207 76 184 145 Q170 168 149 155 L91 155 Q67 130 74 86Z" fill="url(#fur)"/>
+          <circle cx="81" cy="91" r="20" fill="#f0eee7"/>
+          <circle cx="177" cy="89" r="20" fill="#f0eee7"/>
+          <circle cx="91" cy="130" r="20" fill="#f0eee7"/>
+          <circle cx="169" cy="130" r="20" fill="#f0eee7"/>
+
+          <!-- FACE -->
+          <ellipse cx="130" cy="100" rx="54" ry="67" fill="url(#skin)" stroke="#c58a70" stroke-width="2"/>
+
+          <!-- CURLS -->
+          <path d="M80 80 Q63 30 111 26 Q132 4 151 28 Q183 20 187 65 Q163 48 151 56 Q121 34 105 58 Q91 51 80 80Z" fill="url(#fur)"/>
+          <circle cx="86" cy="63" r="15" fill="#fff"/>
+          <circle cx="106" cy="39" r="15" fill="#f0eee7"/>
+          <circle cx="133" cy="31" r="16" fill="#fff"/>
+          <circle cx="160" cy="42" r="16" fill="#f0eee7"/>
+          <circle cx="181" cy="64" r="14" fill="#fff"/>
+
+          <!-- EYEBROWS -->
+          <path class="brow" d="M91 88 Q105 78 117 87" stroke="#8b5c48" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path class="brow" d="M143 87 Q157 78 169 88" stroke="#8b5c48" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+          <!-- EYES -->
+          <g class="eyes">
+            <ellipse cx="105" cy="105" rx="8" ry="11" fill="#fff"/>
+            <ellipse cx="155" cy="105" rx="8" ry="11" fill="#fff"/>
+            <circle cx="106" cy="106" r="5" fill="#513b32"/>
+            <circle cx="156" cy="106" r="5" fill="#513b32"/>
+            <circle cx="108" cy="104" r="2" fill="#fff"/>
+            <circle cx="158" cy="104" r="2" fill="#fff"/>
+          </g>
+
+          <ellipse cx="130" cy="119" rx="7" ry="5" fill="#c98775"/>
+          <ellipse cx="89" cy="124" rx="13" ry="8" fill="#e98786" opacity=".55"/>
+          <ellipse cx="171" cy="124" rx="13" ry="8" fill="#e98786" opacity=".55"/>
+
+          <path class="mouth" d="M113 137 Q130 151 147 137" stroke="#8c4642" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+          <!-- HAT -->
+          <path d="M76 65 Q70 9 130 2 Q184 -2 184 67 Q130 49 76 65Z" fill="url(#redDress)"/>
+          <path d="M76 62 Q130 43 184 62" stroke="url(#fur)" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="181" cy="13" r="16" fill="#fff"/>
+
+        </g>
+      </svg>
+    </div>
+
+    <div class="placed-gift" id="placedGift">
+      <span>🎀</span>
+    </div>
+
+  </div>
+
+  <p class="gold">A little Christmas magic is happening...</p>
+</section>
+
+<!-- TREE AND PRESENT -->
+
+<section class="screen" id="treeScreen">
+  <div class="eyebrow">The delivery is complete</div>
+  <h2 id="treeGreeting">Your present is here!</h2>
+  <p>A little something has been left beneath the tree.</p>
+
+  <div class="tree-area">
+    <div class="tree-star" id="treeStar">★</div>
+    <div class="tree-shape"></div>
+    <div class="tree-decor">🔴　✨<br>✨　🔴　✨<br>🔴　✨　🔴</div>
+    <div class="tree-trunk"></div>
+    <button class="tree-gift" onclick="openGift()" aria-label="Open present"></button>
+  </div>
+
+  <p class="gold">Tap the present to open it ✨</p>
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section class="screen" id="messageScreen">
+  <div class="eyebrow">A Christmas blessing</div>
+  <h1>For you, <span class="gold" id="messageName"></span></h1>
+
+  <div class="blessing">
+    <p id="blessingText"></p>
+  </div>
+
+  <h2 class="gold">Merry Christmas!</h2>
+  <p>May your day be filled with joy, love, peace and beautiful surprises.</p>
+
+  <div class="final-sign">With love,<br>Funmilayo ♡</div>
+
+  <button class="primary" style="margin-top:25px" onclick="location.reload()">Experience again ↻</button>
+</section>
+
+<script>
+/* GENERAL */
+
+let visitor = "there";
+let giftOpened = false;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+
+function startSurprise() {
+  const name = document.getElementById('visitorName').value.trim();
+
+  if(!name) {
+    document.getElementById('visitorName').focus();
+    return;
+  }
+
+  visitor = name;
+  document.getElementById('treeGreeting').textContent = `Your present is here, ${visitor}!`;
+
+  showScreen('delivery');
+  runDelivery();
+}
+
+/* MOTHER CHRISTMAS */
+
+async function runDelivery() {
+  const mother = document.getElementById('mother');
+  const caption = document.getElementById('sceneCaption');
+  const gift = document.getElementById('placedGift');
+
+  async function action(className,message,duration) {
+    mother.className = 'mother-stage';
+    void mother.offsetWidth;
+    mother.classList.add(className);
+    caption.textContent = message;
+    await wait(duration);
+  }
+
+  gift.classList.remove('visible');
+
+  mother.classList.add('entering');
+  caption.textContent = "Mother Christmas has arrived...";
+  await wait(3100);
+
+  await action("look-left","Is anybody watching?",1000);
+  await action("look-right","Nobody on this side...",1000);
+  await action("look-back","Let me check behind me!",1100);
+
+  await action("sneaking","Perfect. Time for a secret delivery!",3100);
+  await action("tiptoeing","Carefully... don't make a sound.",2600);
+  await action("bending","And gently place the present...",1500);
+
+  gift.classList.add('visible');
+  caption.textContent = "One special present, delivered! 🎁";
+  await wait(1400);
+
+  mother.className = "mother-stage look-right";
+  caption.textContent = "Perfect! Just as planned.";
+  await wait(1200);
+
+  await action("leaving","And now... off before anyone notices!",3100);
+
+  await wait(500);
+  showScreen('treeScreen');
+}
+
+/* AUDIO */
+
+let audioContext;
+
+function soundBurst() {
+  try {
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+    if(audioContext.state === "suspended") audioContext.resume();
+
+    const bufferSize = audioContext.sampleRate * .5;
+    const buffer = audioContext.createBuffer(1,bufferSize,audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for(let i=0;i<bufferSize;i++) {
+      data[i] = (Math.random()*2-1)*(1-i/bufferSize);
+    }
+
+    const source = audioContext.createBufferSource();
+    const gain = audioContext.createGain();
+    const filter = audioContext.createBiquadFilter();
+
+    filter.type = "lowpass";
+    filter.frequency.value = 1800;
+
+    gain.gain.setValueAtTime(.28,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.5);
+
+    source.buffer = buffer;
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioContext.destination);
+    source.start();
+  } catch(e) {
+    console.log("Audio unavailable",e);
+  }
+}
+
+/* FIREWORKS */
+
+const fireCanvas = document.getElementById('fireworks');
+const fireCtx = fireCanvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas(canvas) {
+  canvas.width = window.innerWidth * devicePixelRatio;
+  canvas.height = window.innerHeight * devicePixelRatio;
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+
+  canvas.getContext('2d').setTransform(
+    devicePixelRatio,0,0,devicePixelRatio,0,0
+  );
+}
+
+function burst(x,y) {
+  const colors = ['#ffdf80','#ff5364','#71e4b0','#ffffff','#8fc9ff'];
+
+  for(let i=0;i<65;i++) {
+    const angle = Math.random()*Math.PI*2;
+    const speed = Math.random()*5+1;
+
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      life:1,
+      color:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+
+  soundBurst();
+}
+
+function drawFireworks() {
+  fireCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  particles.forEach((p,index) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .035;
+    p.life -= .014;
+
+    fireCtx.globalAlpha = Math.max(0,p.life);
+    fireCtx.fillStyle = p.color;
+    fireCtx.beginPath();
+    fireCtx.arc(p.x,p.y,2.5,0,Math.PI*2);
+    fireCtx.fill();
+
+    if(p.life<=0) particles.splice(index,1);
+  });
+
+  fireCtx.globalAlpha=1;
+  requestAnimationFrame(drawFireworks);
+}
+
+drawFireworks();
+
+/* CONFETTI */
+
+const confettiCanvas = document.getElementById('confetti');
+const confettiCtx = confettiCanvas.getContext('2d');
+let confettiPieces = [];
+let confettiRunning = false;
+
+function makeConfetti() {
+  confettiPieces = [];
+
+  for(let i=0;i<180;i++) {
+    confettiPieces.push({
+      x:Math.random()*window.innerWidth,
+      y:-Math.random()*window.innerHeight,
+      size:Math.random()*7+3,
+      speed:Math.random()*4+2,
+      rotation:Math.random()*360,
+      color:['#e8bd68','#a52232','#ffffff','#2a9d68'][Math.floor(Math.random()*4)]
+    });
+  }
+
+  confettiRunning=true;
+  drawConfetti();
+}
+
+function drawConfetti() {
+  if(!confettiRunning) return;
+
+  confettiCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  confettiPieces.forEach(p => {
+    p.y+=p.speed;
+    p.rotation+=4;
+
+    confettiCtx.save();
+    confettiCtx.translate(p.x,p.y);
+    confettiCtx.rotate(p.rotation*Math.PI/180);
+    confettiCtx.fillStyle=p.color;
+    confettiCtx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.5);
+    confettiCtx.restore();
+
+    if(p.y>window.innerHeight) {
+      p.y=-20;
+      p.x=Math.random()*window.innerWidth;
+    }
+  });
+
+  requestAnimationFrame(drawConfetti);
+}
+
+/* BLESSINGS */
+
+const blessings = [
+"May God fill your heart with peace, your home with laughter, and your days with countless reasons to be grateful. May every good prayer you have whispered find its beautiful answer in His perfect time.",
+
+"May this Christmas bring you renewed hope, unexpected joy, and the courage to pursue every good thing ahead. May God's favour accompany you and may His light guide your steps.",
+
+"May your life be surrounded by genuine love, meaningful friendships, and opportunities that bring out the best in you. May God bless the work of your hands and give you peace in every season.",
+
+"May every worry become lighter, every good dream draw closer, and every new morning bring fresh reasons to smile. May the Lord keep you, strengthen you, and bless you abundantly.",
+
+"May this season remind you that you are deeply loved and that beautiful things are still ahead. May God open the right doors for you and grant you wisdom for every decision.",
+
+"May your home know peace, your heart know contentment, and your future hold wonderful possibilities. May God's goodness follow you throughout the coming year.",
+
+"May you receive kindness when you need it, strength when things are difficult, and joy in the little moments. May your prayers be answered in ways even more beautiful than you imagined.",
+
+"May God bless you with good health, sound mind, lasting peace, and people who genuinely care about you. May your next chapter be filled with beautiful testimonies.",
+
+"May your efforts produce wonderful results, your hopes remain alive, and your heart never run out of reasons to be thankful. May God's grace be sufficient for you every day.",
+
+"May this Christmas bring laughter to your home and warmth to your heart. May you experience divine direction, unexpected favour, and blessings that extend beyond yourself.",
+
+"May you never lack reasons to hope, people to encourage you, or opportunities to grow. May the Lord establish your plans and bless you beyond what you can imagine.",
+
+"May the coming days be filled with answered prayers, peaceful moments, exciting opportunities, and beautiful memories. May God's love remain your constant source of strength."
+];
+
+/* OPEN GIFT: FIREWORKS, THEN CONFETTI, THEN BLESSING */
+
+async function openGift() {
+  if(giftOpened) return;
+  giftOpened=true;
+
+  document.querySelector('.tree-gift').style.display="none";
+
+  document.getElementById('treeStar').classList.add('lit');
+
+  // Fireworks first
+  burst(innerWidth*.3,innerHeight*.3);
+  burst(innerWidth*.7,innerHeight*.25);
+  burst(innerWidth*.5,innerHeight*.4);
+
+  await wait(1800);
+
+  burst(innerWidth*.2,innerHeight*.2);
+  burst(innerWidth*.8,innerHeight*.35);
+
+  await wait(1800);
+
+  // Confetti only after fireworks
+  makeConfetti();
+
+  await wait(1800);
+
+  // One random blessing for this visit
+  document.getElementById('messageName').textContent=visitor;
+  document.getElementById('blessingText').textContent=
+    blessings[Math.floor(Math.random()*blessings.length)];
+
+  showScreen('messageScreen');
+}
+
+/* SNOW */
+
+const snowCanvas = document.getElementById('snow');
+const snowCtx = snowCanvas.getContext('2d');
+let snowflakes=[];
+
+function setupSnow() {
+  snowflakes=Array.from({length:100},()=>({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    radius:Math.random()*2+.5,
+    speed:Math.random()*1.5+.4
+  }));
+}
+
+function drawSnow() {
+  snowCtx.clearRect(0,0,innerWidth,innerHeight);
+  snowCtx.fillStyle='rgba(255,255,255,.8)';
+
+  snowflakes.forEach(f => {
+    f.y+=f.speed;
+    f.x+=Math.sin(f.y*.01)*.4;
+
+    if(f.y>innerHeight) {
+      f.y=-5;
+      f.x=Math.random()*innerWidth;
+    }
+
+    snowCtx.beginPath();
+    snowCtx.arc(f.x,f.y,f.radius,0,Math.PI*2);
+    snowCtx.fill();
+  });
+
+  requestAnimationFrame(drawSnow);
+}
+
+function resizeAll() {
+  resizeCanvas(fireCanvas);
+  resizeCanvas(confettiCanvas);
+
+  snowCanvas.width=innerWidth*devicePixelRatio;
+  snowCanvas.height=innerHeight*devicePixelRatio;
+  snowCanvas.getContext('2d').setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+
+  setupSnow();
+}
+
+window.addEventListener('resize',resizeAll);
+resizeAll();
+drawSnow();
+
+</script>
+</body>
+</html>
